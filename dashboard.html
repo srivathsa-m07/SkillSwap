@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillSwap - Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <h2>SkillSwap</h2>
+    <span id="welcomeUser"></span>
+    <span>Credits: <strong id="creditBalance"></strong></span>
+    <button onclick="logout()">Logout</button>
+  </nav>
+
+  <main>
+    <section class="forms">
+      <div>
+        <h3>Add Skill to Teach</h3>
+        <form id="teachForm">
+          <input type="text" id="teachSkill" placeholder="Enter skill you can teach" required>
+          <button type="submit">Add Skill</button>
+        </form>
+      </div>
+
+      <div>
+        <h3>Request Skill to Learn</h3>
+        <form id="learnForm">
+          <input type="text" id="learnSkill" placeholder="Enter skill you want to learn" required>
+          <button type="submit">Request Skill</button>
+        </form>
+      </div>
+    </section>
+
+    <section>
+      <h3>Skill Requests from All Users</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>User</th>
+            <th>Wants to Learn</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="requestsTable"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
