@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>SkillSwap — Profile</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <h1>SkillSwap</h1>
+    <div class="nav-actions">
+      <a href="dashboard.html" class="linkish">Back to Dashboard</a>
+    </div>
+  </header>
+
+  <main class="profile-page">
+    <section class="profile-main card">
+      <div class="row">
+        <div class="avatar big" id="profileAvatar">U</div>
+        <div style="flex:1">
+          <h2 id="pfName">User</h2>
+          <p id="pfHandle" class="muted">@user</p>
+          <p id="pfBio" class="muted small">No bio yet.</p>
+
+          <div class="row small">
+            <input id="bioInput" placeholder="Add a short bio (max 120 chars)" />
+            <button class="btn" id="saveBio">Save</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Skills Offered</h3>
+      <div id="pfOffers" class="small muted"></div>
+    </section>
+
+    <section class="card">
+      <h3>Learning Requests</h3>
+      <div id="pfRequests" class="small muted"></div>
+    </section>
+
+    <section class="card">
+      <h3>Teaching History & Reviews</h3>
+      <div id="pfHistory" class="small muted"></div>
+      <div id="pfReviews" class="small muted" style="margin-top:8px"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!localStorage.getItem('currentUser')) location.href = 'index.html';
+      initProfilePage();
+    });
+  </script>
+</body>
+</html>

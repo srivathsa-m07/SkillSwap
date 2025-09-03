@@ -1,53 +1,111 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SkillSwap - Dashboard</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8" />
+  <title>SkillSwap — Dashboard</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <nav>
-    <h2>SkillSwap</h2>
-    <span id="welcomeUser"></span>
-    <span>Credits: <strong id="creditBalance"></strong></span>
-    <button onclick="logout()">Logout</button>
-  </nav>
+  <header class="navbar">
+    <h1>SkillSwap — demo</h1>
+    <div class="nav-actions">
+      <label class="switch" title="Dark mode">
+        <input id="darkToggle" type="checkbox" />
+        <span class="slider"></span>
+      </label>
+      <a id="profileLink" class="linkish">Profile</a>
+    </div>
+  </header>
 
-  <main>
-    <section class="forms">
-      <div>
-        <h3>Add Skill to Teach</h3>
-        <form id="teachForm">
-          <input type="text" id="teachSkill" placeholder="Enter skill you can teach" required>
-          <button type="submit">Add Skill</button>
-        </form>
+  <main class="dashboard">
+    <section class="left">
+      <div class="card top-card">
+        <div class="card-row">
+          <div>
+            <h3>Credits keep it fair</h3>
+            <p class="muted">Start with 1 credit. Learn → spend 1. Teach → earn 1.</p>
+            <p class="muted">Signed in as <b id="currentUser"></b></p>
+          </div>
+          <div class="right-inline">
+            <button class="btn signout" id="signOutBtn">Sign out</button>
+          </div>
+        </div>
+
+        <hr />
+
+        <h2>Create a post</h2>
+        <div class="row">
+          <select id="postType" aria-label="Post type">
+            <option value="offer">Teach Offer</option>
+            <option value="request">Learn Request</option>
+          </select>
+          <input id="skillInput" placeholder="Skill (e.g., Git, React basics)" />
+        </div>
+        <input id="descInput" placeholder="Short description (optional)" />
+        <div class="row">
+          <button class="btn" id="postBtn">Post</button>
+          <small class="muted">Everyone sees your post in the common board below.</small>
+        </div>
       </div>
 
-      <div>
-        <h3>Request Skill to Learn</h3>
-        <form id="learnForm">
-          <input type="text" id="learnSkill" placeholder="Enter skill you want to learn" required>
-          <button type="submit">Request Skill</button>
-        </form>
+      <div class="card">
+        <div class="card-header">
+          <h2>Common Skill Board</h2>
+          <div class="filters">
+            <input id="searchInput" placeholder="Search skill or user..." />
+            <select id="typeFilter" aria-label="Filter">
+              <option value="">All</option>
+              <option value="offer">Offers</option>
+              <option value="request">Requests</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="commonTable" class="table"></div>
       </div>
     </section>
 
-    <section>
-      <h3>Skill Requests from All Users</h3>
-      <table>
-        <thead>
-          <tr>
-            <th>User</th>
-            <th>Wants to Learn</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody id="requestsTable"></tbody>
-      </table>
-    </section>
+    <aside class="right">
+      <div class="card profile-card">
+        <div class="row">
+          <div class="avatar" id="miniAvatar">U</div>
+          <div>
+            <h3 id="profileName">User</h3>
+            <p id="profileHandle" class="muted">@user</p>
+          </div>
+        </div>
+
+        <hr />
+        <p class="muted">Your credits</p>
+        <h2 id="creditCount">0 ✦</h2>
+
+        <div class="quick">
+          <button class="btn" id="myOffersBtn">My Offers</button>
+          <button class="btn outline" id="myRequestsBtn">My Requests</button>
+        </div>
+
+        <div id="mySummary" class="muted small" style="margin-top:8px"></div>
+      </div>
+
+      <div class="card">
+        <h3>Stats</h3>
+        <div id="statsArea" class="small muted"></div>
+      </div>
+
+      <div class="card">
+        <h3>Pending Reviews</h3>
+        <div id="pendingReviews" class="small muted"></div>
+      </div>
+    </aside>
   </main>
 
   <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!localStorage.getItem('currentUser')) location.href = 'index.html';
+      initDashboard();
+    });
+  </script>
 </body>
 </html>

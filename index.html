@@ -1,20 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SkillSwap - Login</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8" />
+  <title>SkillSwap — Login / Signup</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="auth-container">
+  <header class="navbar">
     <h1>SkillSwap</h1>
-    <form id="authForm">
-      <input type="text" id="username" placeholder="Enter username" required>
-      <input type="password" id="password" placeholder="Enter password" required>
-      <button type="submit">Login / Signup</button>
-    </form>
-  </div>
+    <div class="nav-right">Learn • Teach • Grow</div>
+  </header>
+
+  <main class="auth">
+    <div class="card auth-card">
+      <h2 id="authTitle">Login</h2>
+
+      <input id="authUser" placeholder="Username" autocomplete="username" />
+      <input id="authPass" type="password" placeholder="Password" autocomplete="current-password" />
+
+      <div class="row">
+        <button class="btn" id="authBtn">Login</button>
+      </div>
+
+      <p id="toggleText">
+        Don’t have an account?
+        <a href="#" id="toggleLink">Signup</a>
+      </p>
+      <small class="muted">Your data is stored locally in your browser.</small>
+    </div>
+  </main>
+
   <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (localStorage.getItem('currentUser')) location.href = 'dashboard.html';
+
+      const toggleLink = document.getElementById('toggleLink');
+      const authTitle = document.getElementById('authTitle');
+      const authBtn = document.getElementById('authBtn');
+
+      toggleLink.addEventListener('click', e => {
+        e.preventDefault();
+        const isLogin = authTitle.textContent === 'Login';
+        authTitle.textContent = isLogin ? 'Signup' : 'Login';
+        authBtn.textContent = isLogin ? 'Signup' : 'Login';
+        toggleLink.textContent = isLogin ? 'Login' : 'Signup';
+        document.getElementById('toggleText').firstChild.nodeValue =
+          isLogin ? 'Already have an account? ' : "Don’t have an account? ";
+      });
+
+      document.getElementById('authBtn').addEventListener('click', () => handleAuthPage());
+    });
+  </script>
 </body>
 </html>
